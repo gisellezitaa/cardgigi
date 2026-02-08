@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>carrdzinho da gi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffd3e1 0%, #c5e3ff 50%, #fff9c4 100%);
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card-container {
+            width: 100%;
+            max-width: 680px;
+            background: linear-gradient(to bottom, #ffe4f0 0%, #e3f5ff 40%, #fff9e6 100%);
+            border-radius: 40px;
+            border: 6px solid #d4a5a5;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            padding: 15px;
+            position: relative;
+        }
+
+        .ear {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            background: linear-gradient(135deg, #fff4d6 0%, #ffe4b3 100%);
+            border: 4px solid #d4a5a5;
+            border-radius: 50% 50% 0 0;
+            top: -25px;
+        }
+
+        .ear-left {
+            left: 80px;
+            transform: rotate(-15deg);
+        }
+
+        .ear-right {
+            right: 80px;
+            transform: rotate(15deg);
+        }
+
+        .ear-inner {
+            position: absolute;
+            width: 30px;
+            height: 45px;
+            background: #ffc4d6;
+            border-radius: 50% 50% 0 0;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .scallop-border {
+            background: 
+                repeating-linear-gradient(90deg, 
+                    #ffb3c6 0px, 
+                    #ffb3c6 20px,
+                    #ffc4d6 20px, 
+                    #ffc4d6 40px
+                );
+            height: 25px;
+            border-radius: 20px 20px 0 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scallop-border::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: 
+                radial-gradient(circle at 20px 0, transparent 15px, #e3f5ff 15px, #e3f5ff 20px, transparent 20px),
+                radial-gradient(circle at 60px 0, transparent 15px, #e3f5ff 15px, #e3f5ff 20px, transparent 20px),
+                radial-gradient(circle at 100px 0, transparent 15px, #e3f5ff 15px, #e3f5ff 20px, transparent 20px),
+                radial-gradient(circle at 140px 0, transparent 15px, #e3f5ff 15px, #e3f5ff 20px, transparent 20px),
+                radial-gradient(circle at 180px 0, transparent 15px, #e3f5ff 15px, #e3f5ff 20px, transparent 20px),
+                radial-gradient(circle at 220px 0, transparent 15px, #e3f5ff 15px, #e3f5ff 20px, transparent 20px),
+                radial-gradient(circle at 260px 0, transparent 15px, #e3f5ff 15px, #e3f5ff 20px, transparent 20px),
+                radial-gradient(circle at 300px 0, transparent 15px, #e3f5ff 15px, #e3f5ff 20px, transparent 20px),
+                radial-gradient(circle at 340px 0, transparent 15px, #e3f5ff 15px, #e3f5ff 20px, transparent 20px),
+                radial-gradient(circle at 380px 0, transparent 15px, #e3f5ff 15px, #e3f5ff 20px, transparent 20px),
+                radial-gradient(circle at 420px 0, transparent 15px, #e3f5ff 15px, #e3f5ff 20px, transparent 20px),
+                radial-gradient(circle at 460px 0, transparent 15px, #e3f5ff 15px, #e3f5ff 20px, transparent 20px),
+                radial-gradient(circle at 500px 0, transparent 15px, #e3f5ff 15px, #e3f5ff 20px, transparent 20px),
+                radial-gradient(circle at 540px 0, transparent 15px, #e3f5ff 15px, #e3f5ff 20px, transparent 20px),
+                radial-gradient(circle at 580px 0, transparent 15px, #e3f5ff 15px, #e3f5ff 20px, transparent 20px),
+                radial-gradient(circle at 620px 0, transparent 15px, #e3f5ff 15px, #e3f5ff 20px, transparent 20px),
+                radial-gradient(circle at 660px 0, transparent 15px, #e3f5ff 15px, #e3f5ff 20px, transparent 20px);
+            background-size: 40px 20px;
+        }
+
+        .header-section {
+            background: linear-gradient(to right, #fff4d6, #fffaeb);
+            border: 3px solid #f4d4a8;
+            border-radius: 20px;
+            padding: 15px 20px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-badge {
+            background: white;
+            border: 2px dashed #ffb3c6;
+            border-radius: 15px;
+            padding: 8px 20px;
+            font-weight: 600;
+            color: #ff9ebc;
+            font-size: 14px;
+        }
+
+        .title-text {
+            background: white;
+            border: 2px dashed #d4a5ff;
+            border-radius: 15px;
+            padding: 8px 20px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            color: #d4a5ff;
+            font-size: 18px;
+            text-align: center;
+            flex: 1;
+            margin: 0 15px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .social-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 2px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .icon-pink { background: #ffb3d9; }
+        .icon-blue { background: #a8d8ff; }
+        .icon-green { background: #b8f4b8; }
+
+        .banner-section {
+            background: white;
+            border: 3px solid #f4d4a8;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(135deg, rgba(255, 230, 240, 0.5) 0%, transparent 50%),
+                linear-gradient(225deg, rgba(255, 250, 200, 0.5) 0%, transparent 50%),
+                linear-gradient(to right, rgba(200, 240, 255, 0.3) 0%, transparent 100%);
+            z-index: 0;
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .banner-title {
+            font-family: 'Fredoka', sans-serif;
+            color: #c97b7b;
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .cute-animals {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .animal {
+            font-size: 40px;
+            animation: float 3s ease-in-out infinite;
+            opacity: 0.8;
+        }
+
+        .animal:nth-child(2) { animation-delay: 0.5s; }
+        .animal:nth-child(3) { animation-delay: 1s; }
+        .animal:nth-child(4) { animation-delay: 1.5s; }
+        .animal:nth-child(5) { animation-delay: 2s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .credit-text {
+            font-size: 11px;
+            color: #b8b8b8;
+            position: absolute;
+            bottom: 5px;
+            left: 20px;
+        }
+
+        .nav-section {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            background: white;
+            border: 2px dashed #f4d4a8;
+            border-radius: 25px;
+            padding: 10px 25px;
+            font-weight: 500;
+            color: #b8b8b8;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-item:hover {
+            background: #fff9e6;
+            border-color: #ffd89b;
+            color: #d4a5a5;
+            transform: translateY(-2px);
+        }
+
+        .nav-icon {
+            font-size: 20px;
+        }
+
+        .content-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .content-box {
+            background: white;
+            border: 3px solid #f4d4a8;
+            border-radius: 20px;
+            padding: 20px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #ffe4f0;
+        }
+
+        .section-icon {
+            font-size: 22px;
+        }
+
+        .section-title {
+            font-family: 'Fredoka', sans-serif;
+            color: #ff9ebc;
+            font-size: 16px;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .section-subtitle {
+            font-size: 12px;
+            color: #c4a5f4;
+            margin-bottom: 10px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .info-bullet {
+            color: #ffb3c6;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .divider {
+            border: none;
+            border-top: 2px dashed #ffe4f0;
+            margin: 15px 0;
+        }
+
+        .text-content {
+            font-size: 14px;
+            color: #888;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .highlight {
+            color: #ff9ebc;
+            font-weight: 600;
+        }
+
+        .project-link {
+            display: block;
+            background: linear-gradient(135deg, #fff4d6 0%, #ffe4b3 100%);
+            border: 2px solid #ffd89b;
+            border-radius: 15px;
+            padding: 12px 20px;
+            margin: 8px 0;
+            color: #c97b7b;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .project-link:hover {
+            background: linear-gradient(135deg, #ffe4b3 0%, #ffd89b 100%);
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(255, 200, 150, 0.3);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            color: #a8d8ff;
+        }
+
+        .footer-link {
+            color: #a8d8ff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .made-with {
+            font-size: 10px;
+            color: #b8b8b8;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .content-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-section {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .title-text {
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card-container">
+        <!-- Orelhinhas -->
+        <div class="ear ear-left">
+            <div class="ear-inner"></div>
+        </div>
+        <div class="ear ear-right">
+            <div class="ear-inner"></div>
+        </div>
+
+        <!-- Borda ondulada -->
+        <div class="scallop-border"></div>
+
+        <!-- Header com status e título -->
+        <div class="header-section">
+            <div class="status-badge">status: OPEN!</div>
+            <div class="title-text">mishiruri's world!</div>
+            <div class="social-icons">
+                <a href="#" class="social-icon icon-pink" title="Email">✉</a>
+                <a href="#" class="social-icon icon-blue" title="Tiktok">🐦</a>
+                <a href="#" class="social-icon icon-green" title="Discord">💬</a>
+            </div>
+        </div>
+
+        <!-- Banner com animais fofos -->
+        <div class="banner-section">
+            <div class="banner-bg"></div>
+            <div class="banner-content">
+                <div class="banner-title">oi, bem-vindo(a) ao mundinho mishiruri!</div>
+                <div class="cute-animals">
+                    <span class="animal">🐑</span>
+                    <span class="animal">🐰</span>
+                    <span class="animal">🐱</span>
+                    <span class="animal">🐮</span>
+                    <span class="animal">🦊</span>
+                </div>
+                <div class="credit-text"></div>
+            </div>
+        </div>
+
+        <!-- Navegação -->
+        <div class="nav-section">
+            <a href="#home" class="nav-item"><span class="nav-icon">🌸</span> home & sobre</a>
+            <a href="#projects" class="nav-item"><span class="nav-icon">🌼</span> projetos</a>
+            <a href="#terms" class="nav-item"><span class="nav-icon">🌸</span> termos de serviço</a>
+        </div>
+
+        <!-- Conteúdo principal -->
+        <div class="content-section">
+            <!-- Coluna esquerda - Sobre você -->
+            <div class="content-box">
+                <div class="section-header">
+                    <span class="section-icon">⭐</span>
+                    <span class="section-title">⚪ : gigi mishiruri / 3 >^-w-^<</span>
+                </div>
+
+                <div class="section-subtitle">✧ — yaaay!! (//w//u//)</div>
+                
+                <div class="info-item">
+                    <span>eu sou a Giselle Mishiruri, ex-advogada e atual corregedora trainee e agente de 1ª classe da Polícia Civil da Capital Valley Norte!</span>
+                </div>
+
+                <hr class="divider">
+
+                <div class="text-content">
+                    essa página contém alguns dos meus projetos para agilizar meus processos e procedimentos. ฅ^•ﻌ•^ฅ
+                </div>
+            </div>
+
+            <!-- Coluna direita - Ferramentas e Dispositivos -->
+            <div class="content-box">
+                <div class="section-header">
+                    <span class="section-title">meus interesses:</span>
+                </div>
+
+                <div class="section-subtitle">⚙ áreas:</div>
+                
+                <div class="info-item">
+                    <span class="info-bullet">•</span>
+                    <span>administrativa</span>
+                </div>
+                
+                <div class="info-item">
+                    <span class="info-bullet">•</span>
+                    <span>criminal</span>
+                </div>
+                
+                <div class="info-item">
+                    <span class="info-bullet">•</span>
+                    <span>judiciário</span>
+                </div>
+
+                <hr class="divider">
+
+                <div class="section-subtitle">⚙ hobbies:</div>
+                
+                <div class="info-item">
+                    <span>programação & design</span>
+                </div>
+                
+                <div class="info-item">
+                    <span>games</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Projetos -->
+        <div class="content-box" style="margin: 0 15px;">
+            <div class="section-header">
+                <span class="section-icon">📁</span>
+                <span class="section-title">Meus Projetos</span>
+            </div>
+
+            <a href="gerador-relatorios-kawaii.html" class="project-link">
+                📊 Gerador de relatórios
+            </a>
+
+            <a href="criar-laudos.html" class="project-link">
+                📝 Gerador de laudos
+            </a>
+
+            <a href="#" class="project-link">
+                ✨
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div>by <a href="#" class="footer-link">gisellezica</a></div>
+            <div class="made-with">(mishiruri!)</div>
+        </div>
+    </div>
+
+    <script>
+        // Anima os animaizinhos ao passar o mouse
+        document.querySelectorAll('.animal').forEach(animal => {
+            animal.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.3) rotate(10deg)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            
+            animal.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+            });
+        });
+    </script>
+</body>
+</html>
